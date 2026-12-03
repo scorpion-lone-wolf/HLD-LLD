@@ -1,6 +1,6 @@
 # Session State
 
-Last updated: 2026-09-27
+Last updated: 2026-12-03
 
 ## Goal
 
@@ -31,21 +31,22 @@ This repository covers design-interview preparation. DSA/coding screens, behavio
 
 ## Current position
 
-- Curriculum architecture is finalized for assessment-first, prerequisite-based learning.
-- Foundation-repair paths exist for CS/backend, ML, deep-learning/transformer, and GenAI gaps.
-- LLD, HLD, ML-system-design, GenAI-system-design, cross-domain, resume, and mock stages are represented.
-- Advanced HLD depth from the earlier curriculum is restored, including WebRTC, LSM/B-tree, erasure coding, batch/stream processing, MapReduce, BFF, connection pooling, safe deployments, strangler migration, consensus/Raft/Paxos, correlation IDs and deserialization-risk awareness.
-- Supporting operating references now exist for interview formats, mocks, estimation numbers, target-company overlays, curated resources and legacy-coverage preservation.
-- No study session is being started today.
+- Restart requested on 2026-12-03.
+- Start the learning program again from the beginning.
+- Treat all curriculum concepts as unassessed for this new run until they are re-evaluated.
+- Do not carry prior diagnostic/learning evidence forward as mastery evidence.
 - No domain is currently interview-ready.
-- Prior diagnostic answers may be used as weak historical evidence, but formal concept status remains unassessed until verified in this program.
+- Curriculum, prerequisite map, assessment protocol, rubrics, and teaching content remain unchanged.
 
 ## Exact next step — when study resumes
 
-1. Brief profile calibration, including target role/company overlay and known interview format.
-2. Shared baseline assessment, one question at a time.
-3. Route any discovered gap through the appropriate foundation-repair concept.
-4. Begin the first prerequisite-appropriate curriculum topic.
-5. Use the target overlay only to prioritize cases/depth; do not weaken prerequisite gates.
+Restart from the beginning:
 
-Do not start lessons until the learner explicitly wants to study.
+1. Profile calibration from a clean state.
+2. Shared baseline assessment, one question at a time.
+3. Give structured notebook-ready notes after each assessed curriculum concept.
+4. Route any discovered gap through the appropriate foundation-repair concept.
+5. Begin the first prerequisite-appropriate curriculum topic.
+6. Continue through the canonical curriculum without skipping dependency gates.
+
+Do not assume prior mastery. Do not start lessons until the learner explicitly wants to study.
