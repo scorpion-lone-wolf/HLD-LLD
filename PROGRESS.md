@@ -1,5 +1,14 @@
 # Progress & Evidence
 
+## Restart state
+
+- Restart requested: 2026-12-03
+- This run starts from the beginning.
+- All concepts are treated as unassessed until re-evaluated.
+- Prior study/diagnostic evidence is not carried forward as mastery evidence.
+- Profile calibration and baseline assessment restart from a clean state.
+
+
 ## Unified evidence scale
 
 | Level | Status | Meaning |
