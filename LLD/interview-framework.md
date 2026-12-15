@@ -74,3 +74,13 @@ patterns used for show; no handling of "spot already taken"; ignoring concurrenc
 | Tests | vitest/jest | pytest |
 | Iteration | `[Symbol.iterator]`, generators `function*` | `__iter__`, generators `yield` |
 | Singleton | module-level export | module-level instance |
+
+
+## Additional rubric for AI cases / machine coding
+Use all existing dimensions and these three additional dimensions (1–4). Pass requires every dimension >=3. Record the extra scores in the existing mock notes and calculate AI mock average over all dimensions. A score of 1 = absent/unsafe, 2 = partial, 3 = correct and justified, 4 = quantified/tested with alternatives and failure recovery.
+
+| Dimension | What 3–4 requires |
+|---|---|
+| Quality & evaluation | Defined task success, grounding/accuracy as relevant, versioned evals and regression checks; acknowledges uncertainty |
+| Latency & cost | Token/time budgets, cancellation, throughput estimates or tests, fallback and resource limits |
+| Safety & security | Tenant isolation, validation, authorization outside the model, prompt injection defense in depth, approval for consequential actions, audit and privacy |

@@ -1,8 +1,8 @@
 # LLD — Low-Level Design Curriculum (Interactive, TypeScript + Python)
 
 > **For the LLM tutor:** follow `TUTOR_PROTOCOL.md`. Teach in order, one step at a time, run every Gate.
-> Track in `progress-LLD.md`. Support files: `lld/interview-framework.md`, `lld/patterns-ts-py.md`,
-> `lld/problems.md`, `lld/question-bank.md`.
+> Track in `progress-LLD.md`. Support files: `LLD/interview-framework.md`, `LLD/patterns-ts-py.md`,
+> `LLD/problems.md`, `LLD/question-bank.md`.
 >
 > **Interview context:** "LLD", "OOD" and "machine coding" are variants of the same skill: design the classes inside
 > one system. Formats: (a) **OOD discussion** (45-60 min, class diagram + key code), (b) **machine coding**
@@ -97,7 +97,7 @@ in primary language, then port) → **Gate** G1-G4.
 ---
 
 ## M05 · Creational patterns
-Use pattern gate template. Reference code in `lld/patterns-ts-py.md` (tutor reveals **after** learner attempts).
+Use pattern gate template. Reference code in `LLD/patterns-ts-py.md` (tutor reveals **after** learner attempts).
 - **L5.1 Singleton**: thread-safety, why it's often an anti-pattern (global state, testability); Python module-level instance; TS module export. G4: "Logger singleton breaks tests. Fix with DI."
 - **L5.2 Factory (simple factory & factory method)**: G4: "Create `Vehicle` by type from a config file; add `Truck` without editing the factory" (registry).
 - **L5.3 Abstract Factory**: families of objects (UI themes, payment-provider families per country).
@@ -170,7 +170,7 @@ and sketches the classes in < 2 min each; then implements 2 of them fully in the
 ---
 
 ## M10 · Machine-coding craft
-- **L10.1 The round**: read `lld/interview-framework.md`: requirement clarification, time plan, what evaluators check
+- **L10.1 The round**: read `LLD/interview-framework.md`: requirement clarification, time plan, what evaluators check
   (working code, modularity, extensibility, naming, tests, edge cases).
 - **L10.2 Project skeleton**: `models/ services/ repositories/ strategies/ exceptions/ main.(ts|py)`; in-memory repos behind interfaces.
 - **L10.3 Driver & demo**: a `main` that runs a scenario end-to-end; CLI command parser for "input commands" style problems.
@@ -182,7 +182,7 @@ and sketches the classes in < 2 min each; then implements 2 of them fully in the
 ---
 
 ## M11 · Problem ladder (machine coding & OOD)
-Work through `lld/problems.md` **in tier order**. Each problem = one lesson with ID `P<n>`.
+Work through `LLD/problems.md` **in tier order**. Each problem = one lesson with ID `P<n>`.
 For each problem the tutor runs: clarify (learner asks) → entities & diagram → key patterns → code (timed) →
 run/tests → **extension twist** → review → port core to other language.
 - **Tier 1 (warm-up):** P1 Tic-Tac-Toe, P2 Snake & Ladder, P3 LRU Cache, P4 Library Management, P5 Stack Overflow-lite (votes).
@@ -192,7 +192,7 @@ run/tests → **extension twist** → review → port core to other language.
 - **Tier 4 (advanced / concurrency-heavy):** P20 In-memory key-value store with TTL & transactions, P21 Pub/Sub message queue,
   P22 Task scheduler, P23 Cricbuzz-lite live scores, P24 Payment wallet with ledger, P25 Text editor with undo/redo.
 - **Gate per problem:** functional (runs), design (patterns used appropriately, SOLID), extensibility (twist done in ≤ 15 min),
-  concurrency (if relevant), communication. Score 1-4 each using `lld/interview-framework.md` rubric; pass = all ≥ 3.
+  concurrency (if relevant), communication. Score 1-4 each using `LLD/interview-framework.md` rubric; pass = all ≥ 3.
 
 ---
 
@@ -204,7 +204,149 @@ run/tests → **extension twist** → review → port core to other language.
 - **L12.5 Giving and receiving code review** on design.
 - **Gate (each):** G3 real artefact (e.g. learner refactors a snippet from their own job, anonymised) + G4 discussion.
 
+
+---
+
+# AI SYSTEM DESIGN — integrated advanced modules
+
+These modules extend the preceding foundations and are taught before final mocks. Use existing track, pointer, gate and review queue; module IDs with letters preserve all existing IDs. Use TypeScript or Python as primary; core ports to the other language are optional for these AI modules only. Prefer fake providers/tools and synthetic data; live paid requests or external writes require explicit authorization. Never commit credentials. Verify current SDK behavior using official docs when implementing.
+
+## M12A · AI application contracts and streaming
+
+### L12A.1 Typed model adapters
+- **Learn / G1:** ModelClient request/response, capabilities, usage and typed errors; Adapter and dependency injection.
+- **G2:** Compare at least two plausible approaches and their trade-offs.
+- **Build / G3:** Implement fake clients and two interchangeable adapters; test capability mismatch.
+- **G4:** New provider uses a different streaming protocol.
+- **At work:** Identify the metric, test or operational safeguard that verifies the design.
+
+### L12A.2 Prompt registry and structured output
+- **Learn / G1:** Versioned prompt templates, roles, Zod/Pydantic schemas, validation, bounded repair and typed failures.
+- **G2:** Compare at least two plausible approaches and their trade-offs.
+- **Build / G3:** Build structured extractor with invalid-output tests.
+- **G4:** Model emits malformed JSON or extra fields.
+- **At work:** Identify the metric, test or operational safeguard that verifies the design.
+
+### L12A.3 Streaming lifecycle
+- **Learn / G1:** Async iterators/generators, SSE events, AbortSignal/deadlines, bounded buffers and cleanup.
+- **G2:** Compare at least two plausible approaches and their trade-offs.
+- **Build / G3:** Implement fake streaming endpoint; test disconnect, slow consumer and partial failure.
+- **G4:** Client aborts mid-token; verify upstream cleanup.
+- **At work:** Identify the metric, test or operational safeguard that verifies the design.
+
+**Checkpoint CP12A:** 15-minute mini interview combining the module's lessons. Use the LLD rubric plus AI quality, latency/cost and safety/security; each dimension >=3/4.
+
+## M12B · RAG components and persistence
+
+### L12B.1 Ingestion pipeline
+- **Learn / G1:** Document, Chunk, Embedding, Job; repository interfaces, chunking strategy, hashing, retries and versioned visibility.
+- **G2:** Compare at least two plausible approaches and their trade-offs.
+- **Build / G3:** Build idempotent ingestion with fake embeddings and repository; test updates/deletes.
+- **G4:** Duplicate job and delete arrive out of order.
+- **At work:** Identify the metric, test or operational safeguard that verifies the design.
+
+### L12B.2 Retriever abstractions
+- **Learn / G1:** Retriever, VectorStore, KeywordSearch, Reranker, ACL filter; Strategy/Composite; deterministic ranking.
+- **G2:** Compare at least two plausible approaches and their trade-offs.
+- **Build / G3:** Build hybrid retrieval with tenant-aware filtering; test empty results and unauthorized docs.
+- **G4:** Replace vector store without changing the application service.
+- **At work:** Identify the metric, test or operational safeguard that verifies the design.
+
+### L12B.3 Context and citations
+- **Learn / G1:** Token budget interface, context selection, source IDs, dedupe, provenance and abstention.
+- **G2:** Compare at least two plausible approaches and their trade-offs.
+- **Build / G3:** Implement context assembly and citation verification using fake tokenizer.
+- **G4:** Model cites an unseen chunk; reject it.
+- **At work:** Identify the metric, test or operational safeguard that verifies the design.
+
+**Checkpoint CP12B:** 15-minute mini interview combining the module's lessons. Use the LLD rubric plus AI quality, latency/cost and safety/security; each dimension >=3/4.
+
+## M12C · Tools, agents and resilient code
+
+### L12C.1 Typed tool registry and MCP adapter
+- **Learn / G1:** ToolDefinition, validation, permission checks, read/write separation, deadlines and protocol boundaries.
+- **G2:** Compare at least two plausible approaches and their trade-offs.
+- **Build / G3:** Implement search and simulated write tools; test invalid arguments and authorization.
+- **G4:** Tool response contains malicious instructions.
+- **At work:** Identify the metric, test or operational safeguard that verifies the design.
+
+### L12C.2 Workflow executor and durable runs
+- **Learn / G1:** State machine, bounded steps, budgets, cancellation, checkpoint repository, optimistic locking and crash recovery.
+- **G2:** Compare at least two plausible approaches and their trade-offs.
+- **Build / G3:** Implement resumable run with simulated crashes and action IDs.
+- **G4:** External call succeeds but response is lost; reconcile instead of blind retry.
+- **At work:** Identify the metric, test or operational safeguard that verifies the design.
+
+### L12C.3 Human approval and memory
+- **Learn / G1:** Action-bound approval with expiry, authorization at execution, scoped memory, retention and audit.
+- **G2:** Compare at least two plausible approaches and their trade-offs.
+- **Build / G3:** Implement approval and revocation plus tenant-scoped memory.
+- **G4:** Stale approval or cross-tenant lookup must fail closed.
+- **At work:** Identify the metric, test or operational safeguard that verifies the design.
+
+### L12C.4 Model routing and fallback
+- **Learn / G1:** Strategy, provider health, deadline, retry budget, circuit breaker and typed partial failure.
+- **G2:** Compare at least two plausible approaches and their trade-offs.
+- **Build / G3:** Implement router with fake clocks and clients; test quota, timeout and fallback.
+- **G4:** Primary fails after output starts; no transparent replay.
+- **At work:** Identify the metric, test or operational safeguard that verifies the design.
+
+### L12C.5 Token quotas and caching
+- **Learn / G1:** Atomic reserve/settle/release, scoped cache keys, TTL, versioning and concurrency.
+- **G2:** Compare at least two plausible approaches and their trade-offs.
+- **Build / G3:** Build quota ledger and exact cache; test simultaneous requests and invalidation.
+- **G4:** Two requests compete for the last available budget.
+- **At work:** Identify the metric, test or operational safeguard that verifies the design.
+
+### L12C.6 Batch and worker design
+- **Learn / G1:** Bounded concurrency, job retries, DLQ, per-item results, backpressure, graceful shutdown.
+- **G2:** Compare at least two plausible approaches and their trade-offs.
+- **Build / G3:** Implement embedding worker with fake queue; test shutdown and partial batch failure.
+- **G4:** Worker crashes after processing part of batch.
+- **At work:** Identify the metric, test or operational safeguard that verifies the design.
+
+**Checkpoint CP12C:** 15-minute mini interview combining the module's lessons. Use the LLD rubric plus AI quality, latency/cost and safety/security; each dimension >=3/4.
+
+## M12D · AI testing, security and machine coding
+
+### L12D.1 Evaluation harness
+- **Learn / G1:** Versioned datasets, evaluator interface, deterministic fakes, regression reports, human review and bounded live tests.
+- **G2:** Compare at least two plausible approaches and their trade-offs.
+- **Build / G3:** Build eval CLI comparing two prompt/model versions with a fixed dataset.
+- **G4:** Judge scores fluctuate; distinguish uncertainty from regression.
+- **At work:** Identify the metric, test or operational safeguard that verifies the design.
+
+### L12D.2 Policy enforcement and observability
+- **Learn / G1:** Auth middleware, schemas, redaction, tool allowlists, audit, trace IDs, TTFT, usage, contract tests; prompt injection is not solved by sanitization alone.
+- **G2:** Compare at least two plausible approaches and their trade-offs.
+- **Build / G3:** Instrument fake RAG flow and assert privacy-safe logs, deny unauthorized tool calls and detect provider schema changes.
+- **G4:** Untrusted content requests secrets; policy denies without exposing them.
+- **At work:** Identify the metric, test or operational safeguard that verifies the design.
+
+### L12D.3 AI gateway machine coding
+- **Learn / G1:** Provider adapters, streaming, budgets, fallback and observability.
+- **G2:** Compare at least two plausible approaches and their trade-offs.
+- **Build / G3:** Timed P26; runnable demo and tests.
+- **G4:** Add per-tenant routing and handle midstream failure.
+- **At work:** Identify the metric, test or operational safeguard that verifies the design.
+
+### L12D.4 RAG service machine coding
+- **Learn / G1:** Ingestion, tenant-aware search, context assembly, citations and abstention.
+- **G2:** Compare at least two plausible approaches and their trade-offs.
+- **Build / G3:** Timed P27; runnable demo and tests.
+- **G4:** Add keyword retrieval without rewriting orchestration.
+- **At work:** Identify the metric, test or operational safeguard that verifies the design.
+
+### L12D.5 Durable agent machine coding
+- **Learn / G1:** Tool registry, state machine, approval, idempotency, recovery and audit.
+- **G2:** Compare at least two plausible approaches and their trade-offs.
+- **Build / G3:** Timed P28; runnable simulated external tools and crash tests.
+- **G4:** Recover safely after simulated refund without duplication.
+- **At work:** Identify the metric, test or operational safeguard that verifies the design.
+
+**Checkpoint CP12D:** 15-minute mini interview combining the module's lessons. Use the LLD rubric plus AI quality, latency/cost and safety/security; each dimension >=3/4.
+
 ## M13 · Mock interviews
 - 10 timed mocks mixing: 4 machine coding (90 min), 4 OOD discussion (45 min), 2 DB/API design rounds.
-- Questions from `lld/problems.md` (unseen ones or with new twists) and `lld/question-bank.md`.
+- Questions from `LLD/problems.md` (unseen ones or with new twists) and `LLD/question-bank.md`. Include at least 3 AI-focused mocks within the 10, using P26–P28 or fresh variants; the AI module timed exercises may count if scored in full.
 - **Done criteria for the LLD track:** 10 mocks, average ≥ 3.25/4 per rubric dimension, at least 3 mocks in each language.

@@ -15,18 +15,18 @@ system-design-tutor/
 │
 ├── HLD.md                     ← High-Level Design curriculum (modules → lessons → mastery gates)
 ├── progress-HLD.md            ← your HLD progress tracker (LLM updates it)
-├── hld/
+├── HLD/
 │   ├── interview-framework.md ← the 45-60 min HLD interview playbook
 │   ├── estimation-cheatsheet.md ← numbers every engineer should know + worked examples
-│   ├── case-studies.md        ← 18 full system design problems (Bitly → Razorpay → LLM chat)
+│   ├── case-studies.md        ← 28 system design problems (Bitly → Razorpay → LLM chat)
 │   └── question-bank.md       ← interview questions by type (conceptual, trade-off, debugging, behavioral)
 │
 ├── LLD.md                     ← Low-Level Design curriculum (OOP → SOLID → patterns → machine coding)
 ├── progress-LLD.md            ← your LLD progress tracker (LLM updates it)
-└── lld/
+└── LLD/
     ├── interview-framework.md ← the LLD / machine-coding round playbook
     ├── patterns-ts-py.md      ← every design pattern with TypeScript AND Python skeletons
-    ├── problems.md            ← 25 machine-coding problems, tiered, with requirements & hints
+    ├── problems.md            ← 28 machine-coding problems, tiered, with requirements & hints
     └── question-bank.md       ← LLD interview questions by type
 ```
 
@@ -73,7 +73,8 @@ tracks reinforce each other:
 | 9-10 | M09 Growing big, M10 Put together | M08 Concurrency, M09 Data modelling/API |
 | 11-14| M11-M15 Distributed systems       | M10 Machine-coding craft, M11 Problems T1-T2 |
 | 15-18| M16-M20 Advanced + AI systems     | M11 Problems T3-T4, M12 Real-world LLD  |
-| 19+  | M21 Mock interviews               | M13 Mock interviews                      |
+| 19–24+ | M20A–M20D AI architecture | M12A–M12D AI application design & coding |
+| 25+ | M21 Mock interviews | M13 Mock interviews |
 
 Go slower if needed. **The mastery gate matters more than the calendar.**
 
@@ -86,3 +87,7 @@ Go slower if needed. **The mastery gate matters more than the calendar.**
 3. **Say "I don't know"** rather than guess. The progress file tracks weak spots so they come back for review.
 4. **Never mark something done that you can't do cold** in an interview.
 5. Save the updated progress file **every session**. It is the tutor's memory.
+
+## 5. Integrated AI engineering curriculum
+
+AI is part of the normal HLD and LLD flow, not a separate track. After M20 (HLD) and M12 (LLD), continue through M20A–M20D and M12A–M12D respectively, then the original final mocks. All existing lesson/module IDs and progress are preserved. The new modules add 18 HLD lessons and 17 LLD lessons plus eight checkpoints, eight HLD cases and three LLD machine-coding problems. AI coding uses the primary language; Python/TypeScript ports are optional for AI modules. Focus: production AI application engineering, with introductory ML serving (not a model-training course). Time ranges are illustrative; progress depends on mastery.

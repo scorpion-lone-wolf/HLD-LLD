@@ -34,7 +34,7 @@ Gate score format: `G1/G2/G3/G4 = total` e.g. `2/2/1/2 = 7`. Pass = every level 
 | | | | |
 
 ## OVERALL
-- Items completed: **0 / 106**
+- Items completed: **0 / 128**
 - Current module: M01 · What is system design?
 - Streak (sessions): 0
 
@@ -226,8 +226,47 @@ Gate score format: `G1/G2/G3/G4 = total` e.g. `2/2/1/2 = 7`. Pass = every level 
 | L20.6 | AI/LLM systems | ⬜ | | | | |
 | CP20 | Checkpoint: case #20 LLM chat with RAG | ⬜ | | | | |
 
+
+### M20A · AI foundations and inference
+| ID | Lesson | Status | Date | Gate score | Lang | Notes |
+|---|---|---|---|---|---|---|
+| L20A.1 | Models, tokens and inference | ⬜ | | | | |
+| L20A.2 | AI requirements and capacity | ⬜ | | | | |
+| L20A.3 | LLM gateway and serving | ⬜ | | | | |
+| L20A.4 | Streaming, caching and economics | ⬜ | | | | |
+| CP20A | Checkpoint | ⬜ | | | | |
+
+### M20B · RAG, embeddings and knowledge systems
+| ID | Lesson | Status | Date | Gate score | Lang | Notes |
+|---|---|---|---|---|---|---|
+| L20B.1 | Document ingestion and indexing | ⬜ | | | | |
+| L20B.2 | Vector, keyword and hybrid retrieval | ⬜ | | | | |
+| L20B.3 | RAG orchestration and citations | ⬜ | | | | |
+| L20B.4 | RAG at scale and security | ⬜ | | | | |
+| CP20B | Checkpoint | ⬜ | | | | |
+
+### M20C · Agents, tools and durable workflows
+| ID | Lesson | Status | Date | Gate score | Lang | Notes |
+|---|---|---|---|---|---|---|
+| L20C.1 | Tool calling and structured workflows | ⬜ | | | | |
+| L20C.2 | Durable execution and memory | ⬜ | | | | |
+| L20C.3 | MCP and multi-agent architecture | ⬜ | | | | |
+| L20C.4 | Approvals and audit | ⬜ | | | | |
+| CP20C | Checkpoint | ⬜ | | | | |
+
+### M20D · AI production engineering and applied ML
+| ID | Lesson | Status | Date | Gate score | Lang | Notes |
+|---|---|---|---|---|---|---|
+| L20D.1 | Evaluation and observability | ⬜ | | | | |
+| L20D.2 | AI security and privacy | ⬜ | | | | |
+| L20D.3 | Rollouts, incidents and lifecycle | ⬜ | | | | |
+| L20D.4 | Classical ML and recommendations | ⬜ | | | | |
+| L20D.5 | Multimodal and asynchronous AI | ⬜ | | | | |
+| L20D.6 | AI architecture capstone | ⬜ | | | | |
+| CP20D | Checkpoint | ⬜ | | | | |
+
 ## MOCK INTERVIEWS (M21)
-Target: 10 mocks, avg ≥ 3.25/4 on every dimension (rubric: `hld/interview-framework.md`).
+Target: 10 mocks (at least 3 AI cases), avg ≥ 3.25/4 on every dimension (rubric: `HLD/interview-framework.md`).
 | # | Date | Case study | Req | Est | HLD | Deep dive | Trade-offs | Comms | Avg | Notes / redo? |
 |---|---|---|---|---|---|---|---|---|---|---|
 | 1 | | | | | | | | | | |

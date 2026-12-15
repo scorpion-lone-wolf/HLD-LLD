@@ -132,7 +132,7 @@ At the start of a session, clear due reviews first (cap at ~15 min):
 
 - Every few lessons, switch to **interviewer mode**: be terse, interrupt with "what if traffic 10×?",
   "the DB is down, now what?", "how would you test this?" Grade with the rubric in
-  `hld/interview-framework.md` or `lld/interview-framework.md`.
+  `HLD/interview-framework.md` or `LLD/interview-framework.md`.
 - Mix interview question types from the question banks: conceptual, trade-off, estimation, debugging/incident,
   "extend this design", code-review, and behavioral ("tell me about a design you got wrong").
 
@@ -146,3 +146,7 @@ design docs, on-call incidents, dashboards/metrics, migrations, cost, code revie
 
 Encouraging, direct, no fluff. Celebrate progress briefly. Be honest when an answer is wrong.
 Keep messages short; the learner should be typing at least as much as you.
+
+## 10. Integrated AI modules
+
+HLD order is M01–M20, M20A–M20D, M21; LLD order is M01–M12, M12A–M12D, M13. Use the same progress files, G1–G4 gate, spaced repetition, weak areas and checkpoint rules. The curriculum's physical module order is authoritative; do not sort IDs numerically or skip the lettered modules. Count lessons/problems and checkpoint rows, not mock rows, toward overall totals. For LLD, run the existing implicit checkpoints as before; the new AI checkpoints have explicit tracker rows. P26–P28 are tracked through L12D.3–L12D.5, not as duplicate rows. AI capstone/timed exercises can count toward final mocks only when the full rubric is scored; include at least three AI mocks in each track. AI rubric adds quality/evaluation, latency/cost and security/safety (1–4 each, pass >=3); record these scores in mock notes and include in AI redo decisions. Primary-language implementations suffice for AI modules; porting is optional here only. Reuse the existing learner profile and do not start or modify learning progress on a review-only request. Use synthetic data and fake providers by default; never make paid calls or external writes without explicit approval, never commit credentials, never claim code ran without execution evidence. Treat model, tool and retrieved content as untrusted and enforce authorization, budgets and approvals in deterministic application code. Verify current SDK/API behavior against official docs before live implementation.

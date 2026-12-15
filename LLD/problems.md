@@ -1,4 +1,4 @@
-# LLD / Machine-Coding Problem Set (P1-P25)
+# LLD / Machine-Coding Problem Set (P1-P28)
 
 > **Tutor:** reveal only the **Prompt** first. Let the learner ask clarifying questions; answer from
 > **Requirements**. Use **Patterns hint** only as a level-2 hint. Spring the **Twists** after the base solution runs.
@@ -129,3 +129,28 @@
 ### P25 Text Editor with Undo/Redo
 - **Requirements:** insert/delete text, cursor, undo/redo, copy/paste.
 - **Patterns hint:** Command (+ inverse) or Memento; discuss rope/gap buffer briefly.
+
+
+## Tier 5: AI application engineering (after M12C)
+Track P26–P28 through L12D.3–L12D.5, not a second completion row. Use fake providers and tools by default; runnable demo, tests and README required. AI mock rubric applies.
+
+### P26 LLM Gateway
+- **Prompt:** Design a model-agnostic gateway with streaming.
+- **Requirements:** typed provider adapters, usage accounting, token quota, cancellation, retry budget and fallback before output.
+- **Patterns hint:** Adapter, Strategy, DI, circuit breaker.
+- **Tests:** malformed output, timeout, concurrent budget reservation, cancellation and partial failure.
+- **Twists:** tenant-specific routing; do not replay after output begins.
+
+### P27 RAG Knowledge Service
+- **Prompt:** Build a scoped document ingestion and question-answer service.
+- **Requirements:** versioned ingestion, chunk/embedding repository, authorized retrieval, token budget, citations and abstention.
+- **Patterns hint:** Strategy, Repository, pipeline.
+- **Tests:** update/delete race, cross-tenant access, missing context and invalid citation.
+- **Twists:** add hybrid retrieval or reranker without rewriting orchestration.
+
+### P28 Durable Agent Workflow
+- **Prompt:** Build an agent-assisted refund workflow with simulated external calls.
+- **Requirements:** schema-validated tool registry, bounded state machine, approval bound to action/user/expiry, persistent checkpoints, idempotency and audit.
+- **Patterns hint:** State, Command, Adapter, Repository.
+- **Tests:** unauthorized call, stale approval, untrusted tool response, crash after side effect, cancellation.
+- **Twists:** recover without duplicate refund; reconcile unknown external outcome before retry.

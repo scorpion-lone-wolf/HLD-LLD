@@ -79,3 +79,14 @@ API gateway, feature flag service, online judge (LeetCode).
 5. Describe an incident you handled; what changed afterwards?
 6. How do you decide build vs buy?
 7. How do you push back on a requirement that's too expensive?
+
+
+## H. AI system design
+- Compare RAG, long context and fine-tuning; how do you evaluate each?
+- Estimate token throughput, concurrent streams, GPU/hosted cost and TTFT for a workload.
+- Explain prefill vs decode, KV cache and batching trade-offs.
+- How do ACLs and deletion propagate through vector indexes and caches?
+- When is a deterministic workflow preferable to an agent? When is MCP useful?
+- How do you recover a tool action with an unknown external outcome?
+- Design prompt/model/index rollout with evaluation thresholds and rollback.
+- Threat-model indirect prompt injection, data leaks and tool abuse.

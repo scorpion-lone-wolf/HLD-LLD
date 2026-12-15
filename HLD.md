@@ -9,8 +9,8 @@
 > Order follows the sys0.in learning path (Foundations → Distributed systems → Under the hood),
 > extended with real-world and 2026 interview topics (security, observability, cost, AI/LLM systems).
 >
-> Support files: `hld/interview-framework.md`, `hld/estimation-cheatsheet.md`, `hld/case-studies.md`,
-> `hld/question-bank.md`.
+> Support files: `HLD/interview-framework.md`, `HLD/estimation-cheatsheet.md`, `HLD/case-studies.md`,
+> `HLD/question-bank.md`.
 
 **Tech used in Build tasks:** TypeScript (Node 20+, Fastify/Express, `ioredis`, `pg`, `ws`) and
 Python 3.11+ (FastAPI, `redis`, `psycopg`/SQLAlchemy, `asyncio`). Docker Compose for Postgres/Redis/Kafka
@@ -34,7 +34,7 @@ when needed. Builds are intentionally small (30-90 min). The goal is to *feel* t
 
 ### L1.2 The design process
 - **Learn:** requirements → estimates → API → data model → high-level diagram → deep dives → bottlenecks &
-  trade-offs → wrap-up. Iterate; start simple, evolve. Read `hld/interview-framework.md`.
+  trade-offs → wrap-up. Iterate; start simple, evolve. Read `HLD/interview-framework.md`.
 - **Gate:** G1 List the steps in order. · G2 Why API & data model before boxes? · G3 Apply the steps (headings only)
   to "design a meeting-room booking system". · G4 "You're 20 min in and haven't drawn anything. Recover."
 - **At work:** how a design review meeting runs; what "one-way door vs two-way door" decisions are.
@@ -57,7 +57,7 @@ when needed. Builds are intentionally small (30-90 min). The goal is to *feel* t
 
 ### L1.5 Capacity estimation (back-of-envelope)
 - **Learn:** DAU → requests/sec (avg & peak), read:write ratio, storage/year, bandwidth, memory for cache
-  (80/20 rule). Powers of two, latency numbers. Read `hld/estimation-cheatsheet.md`.
+  (80/20 rule). Powers of two, latency numbers. Read `HLD/estimation-cheatsheet.md`.
 - **Build:** write a tiny estimator script (TS *or* Python) taking DAU, actions/user/day, object size, peak factor →
   prints QPS, storage/yr, bandwidth. Port the core function to the other language.
 - **Gate:** G1 Seconds in a day (≈)? Peak factor typical? · G2 Why estimate at all if numbers are rough?
@@ -76,7 +76,7 @@ when needed. Builds are intentionally small (30-90 min). The goal is to *feel* t
 - **Gate:** produced a written requirements list with ≥5 FRs, ≥4 numeric NFRs, explicit out-of-scope list.
 
 **🧪 M01 Checkpoint:** 15-min mini-interview: "Design requirements + estimates for a ride-hailing app." Only
-steps 1-2 of the framework. Score with rubric in `hld/interview-framework.md`.
+steps 1-2 of the framework. Score with rubric in `HLD/interview-framework.md`.
 
 ---
 
@@ -306,17 +306,17 @@ steps 1-2 of the framework. Score with rubric in `hld/interview-framework.md`.
 
 ## M10 · Putting it together
 ### L10.1 The interview framework end-to-end
-- **Learn:** read `hld/interview-framework.md`; time boxes; driving the conversation; checking in.
+- **Learn:** read `HLD/interview-framework.md`; time boxes; driving the conversation; checking in.
 - **Gate:** G1 recite the steps + time budget. · G4 tutor interrupts at random; learner keeps structure.
 
 ### L10.2 Lab: Design Bitly (sys0 lab 1), full 45 min
-- **Do:** from `hld/case-studies.md` #1. Learner drives, tutor interviews.
+- **Do:** from `HLD/case-studies.md` #1. Learner drives, tutor interviews.
 - **Gate:** rubric score ≥ 3/4 on each dimension.
 
 ### L10.3 Lab: Design Instagram feed (fan-out on write vs read, celebrity problem)
 - **Gate:** rubric ≥ 3/4; must handle celebrity twist.
 
-**🧪 M10 Checkpoint (Part A exam):** random case study from #1-#6 in `hld/case-studies.md`, timed 45 min.
+**🧪 M10 Checkpoint (Part A exam):** random case study from #1-#6 in `HLD/case-studies.md`, timed 45 min.
 
 ---
 
@@ -385,7 +385,7 @@ steps 1-2 of the framework. Score with rubric in `hld/interview-framework.md`.
 ### L18.4 Disaster recovery drills, chaos engineering
 - **Gate:** G3 Compute allowed downtime/month for 99.9 vs 99.99. · G4 "An entire AWS region is down. Walk through."
 
-**🧪 Part B exam:** case studies #7-#14 in `hld/case-studies.md` (one random, timed, interviewer mode).
+**🧪 Part B exam:** case studies #7-#14 in `HLD/case-studies.md` (one random, timed, interviewer mode).
 
 ---
 
@@ -411,8 +411,157 @@ Each lesson: **Learn** the idea + **Build** a small version in TS or Python + **
   chunking), semantic caching, token-based rate limits, guardrails, evals. (General SWE loops now include these.)
 - **Gate (each):** G2 trade-off + G4 scenario, e.g. "Add an AI summary to every product review page for 50M users; control cost."
 
+
+---
+
+# AI SYSTEM DESIGN — integrated advanced modules
+
+These modules extend the preceding foundations and are taught before final mocks. Use existing track, pointer, gate and review queue; module IDs with letters preserve all existing IDs. Use TypeScript or Python as primary; core ports to the other language are optional for these AI modules only. Prefer fake providers/tools and synthetic data; live paid requests or external writes require explicit authorization. Never commit credentials. Verify current SDK behavior using official docs when implementing.
+
+## M20A · AI foundations and inference
+
+### L20A.1 Models, tokens and inference
+- **Learn / G1:** Training vs inference, context windows, sampling, hosted vs self-hosted models; model choice by task, not popularity.
+- **G2:** Compare at least two plausible approaches and their trade-offs.
+- **Build / G3:** Compare two model choices on a small task set; estimate input/output tokens and cost.
+- **G4:** Prompts become 10× longer; what changes in latency and budget?
+- **At work:** Identify the metric, test or operational safeguard that verifies the design.
+
+### L20A.2 AI requirements and capacity
+- **Learn / G1:** Task success, groundedness, time to first token (TTFT), output tokens/sec, concurrency, p95 latency, cost per successful task.
+- **G2:** Compare at least two plausible approaches and their trade-offs.
+- **Build / G3:** Estimate request and token throughput, concurrent streams and daily cost for 100k daily users; state assumptions.
+- **G4:** Provider quota drops by half during peak traffic.
+- **At work:** Identify the metric, test or operational safeguard that verifies the design.
+
+### L20A.3 LLM gateway and serving
+- **Learn / G1:** Routing, quotas, model versions, retries, deadlines, provider fallback; GPU weights vs KV cache, prefill vs decode, batching, quantization and scaling.
+- **G2:** Compare at least two plausible approaches and their trade-offs.
+- **Build / G3:** Draw a gateway; compare hosted and self-hosted inference using benchmark assumptions.
+- **G4:** Provider fails after sending half an answer; prevent duplicate output or unsafe retries.
+- **At work:** Identify the metric, test or operational safeguard that verifies the design.
+
+### L20A.4 Streaming, caching and economics
+- **Learn / G1:** SSE vs WebSocket, cancellation, backpressure, admission control, exact/semantic/prompt caching, tenant-aware keys and spend alerts.
+- **G2:** Compare at least two plausible approaches and their trade-offs.
+- **Build / G3:** Design streaming and token budget flow; estimate safe cache savings.
+- **G4:** 10k slow clients reconnect; semantic cache contains stale or private content.
+- **At work:** Identify the metric, test or operational safeguard that verifies the design.
+
+**Checkpoint CP20A:** 15-minute mini interview combining the module's lessons. Use the HLD rubric plus AI quality, latency/cost and safety/security; each dimension >=3/4.
+
+## M20B · RAG, embeddings and knowledge systems
+
+### L20B.1 Document ingestion and indexing
+- **Learn / G1:** Parsing, OCR, chunking, metadata, embeddings, queues, dedupe, versioning, updates and deletions.
+- **G2:** Compare at least two plausible approaches and their trade-offs.
+- **Build / G3:** Design incremental ingestion with content hashes and job state.
+- **G4:** A document is deleted while embedding is in flight.
+- **At work:** Identify the metric, test or operational safeguard that verifies the design.
+
+### L20B.2 Vector, keyword and hybrid retrieval
+- **Learn / G1:** Cosine/dot product, ANN/HNSW intuition, BM25, metadata filters, reranking, pgvector vs dedicated stores.
+- **G2:** Compare at least two plausible approaches and their trade-offs.
+- **Build / G3:** Compare retrieval on a small labeled corpus; measure recall@k and justify index choice.
+- **G4:** Metadata filter reduces ANN recall; fix without tenant leakage.
+- **At work:** Identify the metric, test or operational safeguard that verifies the design.
+
+### L20B.3 RAG orchestration and citations
+- **Learn / G1:** Query rewriting, retrieval, reranking, context budget, citations, grounding, abstention, long context vs RAG vs fine-tuning.
+- **G2:** Compare at least two plausible approaches and their trade-offs.
+- **Build / G3:** Draw read and write paths; design a small grounded-answer evaluation set.
+- **G4:** Sources disagree or are stale; make provenance and abstention explicit.
+- **At work:** Identify the metric, test or operational safeguard that verifies the design.
+
+### L20B.4 RAG at scale and security
+- **Learn / G1:** Document ACLs at retrieval, tenant isolation, index migrations, scoped caching, deletion propagation, backup/recovery.
+- **G2:** Compare at least two plausible approaches and their trade-offs.
+- **Build / G3:** Design blue-green reembedding and ACL revocation; specify invariant and test.
+- **G4:** Employee loses access to a cached document; prevent unauthorized retrieval.
+- **At work:** Identify the metric, test or operational safeguard that verifies the design.
+
+**Checkpoint CP20B:** 15-minute mini interview combining the module's lessons. Use the HLD rubric plus AI quality, latency/cost and safety/security; each dimension >=3/4.
+
+## M20C · Agents, tools and durable workflows
+
+### L20C.1 Tool calling and structured workflows
+- **Learn / G1:** Structured outputs, schema validation, deterministic workflows vs agents, plan/execute, tool boundaries and bounded loops.
+- **G2:** Compare at least two plausible approaches and their trade-offs.
+- **Build / G3:** Design a support workflow using typed tools and explicit state transitions.
+- **G4:** Tool times out or returns malformed data; recover without inventing results.
+- **At work:** Identify the metric, test or operational safeguard that verifies the design.
+
+### L20C.2 Durable execution and memory
+- **Learn / G1:** Checkpoints, run state, short vs long-term memory, queues, idempotency, compensation, cancellation and budgets.
+- **G2:** Compare at least two plausible approaches and their trade-offs.
+- **Build / G3:** Design run schema and recovery flow with action IDs.
+- **G4:** Worker crashes after external side effect but before recording it.
+- **At work:** Identify the metric, test or operational safeguard that verifies the design.
+
+### L20C.3 MCP and multi-agent architecture
+- **Learn / G1:** Model Context Protocol host/client/server, tools/resources, authentication, discovery, least privilege, single vs multi-agent trade-offs.
+- **G2:** Compare at least two plausible approaches and their trade-offs.
+- **Build / G3:** Design a tool-server boundary and compare agent delegation with workflow routing.
+- **G4:** Untrusted tool result asks for secrets; prevent privilege escalation.
+- **At work:** Identify the metric, test or operational safeguard that verifies the design.
+
+### L20C.4 Approvals and audit
+- **Learn / G1:** Human-in-the-loop approvals, reauthorization at execution, policy checks outside model, audit, stale approvals, reversible actions.
+- **G2:** Compare at least two plausible approaches and their trade-offs.
+- **Build / G3:** Design a refund workflow with action-bound approval and reconciliation.
+- **G4:** Order state changes after approval; prevent stale or duplicate execution.
+- **At work:** Identify the metric, test or operational safeguard that verifies the design.
+
+**Checkpoint CP20C:** 15-minute mini interview combining the module's lessons. Use the HLD rubric plus AI quality, latency/cost and safety/security; each dimension >=3/4.
+
+## M20D · AI production engineering and applied ML
+
+### L20D.1 Evaluation and observability
+- **Learn / G1:** Golden datasets, retrieval recall, task success, groundedness, human review, model judge limits, quality/cost/latency traces, drift.
+- **G2:** Compare at least two plausible approaches and their trade-offs.
+- **Build / G3:** Define offline and online release thresholds with privacy-safe instrumentation.
+- **G4:** Cheaper model reduces p95 latency but worsens answer quality.
+- **At work:** Identify the metric, test or operational safeguard that verifies the design.
+
+### L20D.2 AI security and privacy
+- **Learn / G1:** Direct/indirect prompt injection, poisoned retrieval, data leakage, tool abuse, output validation, redaction and retention.
+- **G2:** Compare at least two plausible approaches and their trade-offs.
+- **Build / G3:** Threat-model RAG and agents; propose deterministic policy and adversarial tests.
+- **G4:** A retrieved PDF instructs model to execute an unauthorized tool.
+- **At work:** Identify the metric, test or operational safeguard that verifies the design.
+
+### L20D.3 Rollouts, incidents and lifecycle
+- **Learn / G1:** Prompt/model/index versioning, shadow and canary rollout, regression evals, rollback, runbooks, data migration.
+- **G2:** Compare at least two plausible approaches and their trade-offs.
+- **Build / G3:** Write an ADR and incident playbook.
+- **G4:** Embedding update degrades retrieval for one language.
+- **At work:** Identify the metric, test or operational safeguard that verifies the design.
+
+### L20D.4 Classical ML and recommendations
+- **Learn / G1:** Training vs serving, feature pipelines, train/serve skew, model registry, batch/online ranking, cold start, feedback loops and drift.
+- **G2:** Compare at least two plausible approaches and their trade-offs.
+- **Build / G3:** Design a recommendation service with freshness and experiment metrics.
+- **G4:** Popularity bias grows after deployment; detect and mitigate.
+- **At work:** Identify the metric, test or operational safeguard that verifies the design.
+
+### L20D.5 Multimodal and asynchronous AI
+- **Learn / G1:** Image/audio/document processing, OCR, ASR/TTS, object storage, queues, content safety, latency and cost.
+- **G2:** Compare at least two plausible approaches and their trade-offs.
+- **Build / G3:** Design a document/audio processing pipeline with resumable jobs.
+- **G4:** Repeated large upload triggers expensive reprocessing.
+- **At work:** Identify the metric, test or operational safeguard that verifies the design.
+
+### L20D.6 AI architecture capstone
+- **Learn / G1:** Combine gateway, retrieval, agents, durable workflows, streaming, quality, cost and security.
+- **G2:** Compare at least two plausible approaches and their trade-offs.
+- **Build / G3:** Run case #22 or #23 as a timed 45–60 min design; produce requirements, estimates, API, data model, diagram, deep dives and failure plan.
+- **G4:** Provider outage during a pending approval and document-access revocation.
+- **At work:** Identify the metric, test or operational safeguard that verifies the design.
+
+**Checkpoint CP20D:** 15-minute mini interview combining the module's lessons. Use the HLD rubric plus AI quality, latency/cost and safety/security; each dimension >=3/4.
+
 ## M21 · Mock interviews
-- Run all remaining case studies from `hld/case-studies.md` in interviewer mode, 45 min each.
-- Mix question types from `hld/question-bank.md` (estimation, trade-off, debugging/incident, extend-the-design, behavioral).
+- Run remaining cases from `HLD/case-studies.md` in interviewer mode, 45 min each; include at least 3 AI cases within the 10 scored mocks (AI case #20 or #21–#28).
+- Mix question types from `HLD/question-bank.md` (estimation, trade-off, debugging/incident, extend-the-design, behavioral).
 - Track rubric scores in progress file; repeat any case with < 3 on a dimension.
 - **Done criteria for the HLD track:** 10 mocks with average ≥ 3.25/4 on every rubric dimension.

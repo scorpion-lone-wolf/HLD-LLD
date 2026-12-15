@@ -34,7 +34,7 @@ Gate score format: `G1/G2/G3/G4 = total` e.g. `2/2/1/2 = 7`. Pass = every level 
 | | | | |
 
 ## OVERALL
-- Items completed: **0 / 92**
+- Items completed: **0 / 113**
 - Current module: M01 · OOP foundations in TS & Python
 - Streak (sessions): 0
 
@@ -180,8 +180,46 @@ Gate score format: `G1/G2/G3/G4 = total` e.g. `2/2/1/2 = 7`. Pass = every level 
 | L12.4 | LLD section of a design doc | ⬜ | | | | |
 | L12.5 | Code review on design | ⬜ | | | | |
 
+
+### M12A · AI application contracts and streaming
+| ID | Lesson | Status | Date | Gate score | Lang | Notes |
+|---|---|---|---|---|---|---|
+| L12A.1 | Typed model adapters | ⬜ | | | | |
+| L12A.2 | Prompt registry and structured output | ⬜ | | | | |
+| L12A.3 | Streaming lifecycle | ⬜ | | | | |
+| CP12A | Checkpoint | ⬜ | | | | |
+
+### M12B · RAG components and persistence
+| ID | Lesson | Status | Date | Gate score | Lang | Notes |
+|---|---|---|---|---|---|---|
+| L12B.1 | Ingestion pipeline | ⬜ | | | | |
+| L12B.2 | Retriever abstractions | ⬜ | | | | |
+| L12B.3 | Context and citations | ⬜ | | | | |
+| CP12B | Checkpoint | ⬜ | | | | |
+
+### M12C · Tools, agents and resilient code
+| ID | Lesson | Status | Date | Gate score | Lang | Notes |
+|---|---|---|---|---|---|---|
+| L12C.1 | Typed tool registry and MCP adapter | ⬜ | | | | |
+| L12C.2 | Workflow executor and durable runs | ⬜ | | | | |
+| L12C.3 | Human approval and memory | ⬜ | | | | |
+| L12C.4 | Model routing and fallback | ⬜ | | | | |
+| L12C.5 | Token quotas and caching | ⬜ | | | | |
+| L12C.6 | Batch and worker design | ⬜ | | | | |
+| CP12C | Checkpoint | ⬜ | | | | |
+
+### M12D · AI testing, security and machine coding
+| ID | Lesson | Status | Date | Gate score | Lang | Notes |
+|---|---|---|---|---|---|---|
+| L12D.1 | Evaluation harness | ⬜ | | | | |
+| L12D.2 | Policy enforcement and observability | ⬜ | | | | |
+| L12D.3 | AI gateway machine coding | ⬜ | | | | |
+| L12D.4 | RAG service machine coding | ⬜ | | | | |
+| L12D.5 | Durable agent machine coding | ⬜ | | | | |
+| CP12D | Checkpoint | ⬜ | | | | |
+
 ## MOCK INTERVIEWS (M13)
-Target: 10 mocks (4 machine coding, 4 OOD, 2 DB/API), avg ≥ 3.25/4, ≥3 mocks in each language (rubric: `lld/interview-framework.md`).
+Target: 10 mocks (4 machine coding, 4 OOD, 2 DB/API; at least 3 AI-focused), avg ≥ 3.25/4, ≥3 mocks in each language (rubric: `LLD/interview-framework.md`).
 | # | Date | Format | Problem | Lang | Req | Model | Patterns | Code | Extend | Concurrency | Comms | Avg | Notes |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | 1 | | | | | | | | | | | | | |

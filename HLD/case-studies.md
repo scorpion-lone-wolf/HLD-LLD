@@ -98,3 +98,47 @@
   GPU inference serving or external API, token-based rate limiting & quotas, semantic cache, conversation memory storage,
   guardrails/PII filtering, evaluation & monitoring (quality, latency, cost per query).
 - **Twists:** "Cost is 3× budget" · "Docs updated hourly; answers stale" · "Tenant A must never see tenant B's docs".
+
+
+## AI system design cases (integrated M20A–M20D)
+All scales are hypothetical interview assumptions. Use the normal HLD rubric plus AI dimensions in the interview framework. Reveal prompt first; ask for quality, latency, token throughput, cost, safety and isolation requirements.
+
+### #21 Multi-provider LLM gateway · Hard
+- **Scope / must cover:** 1M requests/day; routing, quotas, streaming, retries and cost ledger.
+- **Twists:** Provider quota drops by 80%; midstream failure.
+- **Gate:** API, data model, architecture, estimates, alternatives, failure modes, evaluation and operational metrics.
+
+### #22 Enterprise knowledge assistant (RAG) · Hard
+- **Scope / must cover:** 500 tenants; ingestion, hybrid search, ACLs, citations and evaluation.
+- **Twists:** Revoked document remains cached.
+- **Gate:** API, data model, architecture, estimates, alternatives, failure modes, evaluation and operational metrics.
+
+### #23 Customer support agent · Hard
+- **Scope / must cover:** Tools, durable state, approvals, idempotency and audit.
+- **Twists:** Crash after refund; malicious tool response.
+- **Gate:** API, data model, architecture, estimates, alternatives, failure modes, evaluation and operational metrics.
+
+### #24 AI coding assistant · Hard
+- **Scope / must cover:** Repository context, permissions, streaming, sandbox boundaries.
+- **Twists:** Untrusted repository instructs agent to expose credentials.
+- **Gate:** API, data model, architecture, estimates, alternatives, failure modes, evaluation and operational metrics.
+
+### #25 AI document processing · Hard
+- **Scope / must cover:** Upload, OCR, structured extraction, jobs, dedupe and retention.
+- **Twists:** Poisoned document and concurrent deletion.
+- **Gate:** API, data model, architecture, estimates, alternatives, failure modes, evaluation and operational metrics.
+
+### #26 Product recommendation service · Hard
+- **Scope / must cover:** Features, ranking, model registry, cold start, experiments.
+- **Twists:** Feedback loop amplifies popularity bias.
+- **Gate:** API, data model, architecture, estimates, alternatives, failure modes, evaluation and operational metrics.
+
+### #27 AI voice assistant · Hard
+- **Scope / must cover:** Streaming ASR/TTS, turn-taking, interruption, privacy and latency.
+- **Twists:** User interrupts while a tool is running.
+- **Gate:** API, data model, architecture, estimates, alternatives, failure modes, evaluation and operational metrics.
+
+### #28 Self-hosted inference service · Hard
+- **Scope / must cover:** GPU capacity, batching, KV cache, quantization, autoscaling and benchmarks.
+- **Twists:** Long prompts saturate replicas; isolate workloads.
+- **Gate:** API, data model, architecture, estimates, alternatives, failure modes, evaluation and operational metrics.

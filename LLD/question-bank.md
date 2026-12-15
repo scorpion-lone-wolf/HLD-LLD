@@ -60,3 +60,14 @@ See `problems.md` P1-P25. Typical constraints given by companies: in-memory only
 3. How do you review a PR for design quality?
 4. How do you design code to be testable?
 5. A bug caused by concurrency you've debugged.
+
+
+## H. AI LLD
+- Design a typed provider interface that supports both streaming and non-streaming calls.
+- Implement cancellation and bounded backpressure for async token streams.
+- Design repository interfaces for versioned ingestion and tenant-scoped retrieval.
+- Validate structured outputs; distinguish invalid model output from transport errors.
+- Implement state machine, approval and idempotency for a durable tool workflow.
+- Design atomic token reservations and cache keys with isolation and versioning.
+- Test prompt injection and provider failures using deterministic fake clients.
+- Design an evaluation harness and privacy-safe tracing hooks.
